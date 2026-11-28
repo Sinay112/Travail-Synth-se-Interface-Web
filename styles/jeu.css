@@ -73,6 +73,10 @@ p{
     font-size: 13px;
 }
 
+#btnSuivant:hover {
+    background-color: #000000bd;
+}
+
 #btnRejouer{
     background-color: #6c757d;
     color: white;
@@ -83,6 +87,10 @@ p{
     font-size: 13px;
 }
 
+#btnRejouer:hover {
+    background-color: #000000bd;
+}
+
 #score {
     grid-column: 1 / 3;
     text-align: center;
@@ -91,5 +99,25 @@ p{
 #nombre{
     border-color: black;
     border-style: solid;
+}
+
+@media (max-width: 768px) {
+    #grid {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        padding: 0 15px;
+    }
+
+    #resultat {
+        max-width: 100%;
+    }
+
+    #score {
+        grid-column: 1;
+    }
+
+    #nom {
+        padding-left: 15px;
+    }
 }
 
