@@ -22,7 +22,7 @@
   </header>
 
   <main>
-    <h3 id="nom">Nom du joueur : </h5>
+    <h3 id="nom">Nom du joueur : </h3>
       <div id="grid">
         <div id="resultat">
           <p class="resultatContenu">Temps: </p>
@@ -30,16 +30,17 @@
         </div>
         <div id="jeu">
           <h4>Nombre entre 1 et 100</h4>
-          <p id="champEcriture">Entrez un nombre : </p>
+          <p id="champEcriture">Entrez un nombre : <input type="number" id="nombre" name="nombre" min="1" max="100" required></p>
           <a><button id="btnValider" type="button">Valider</button></a>
           <p id="indice">Indice: </p>
         </div>
         <div id="score">
           <h3>Vos 5 meilleurs scores</h3>
-          <a><button id="btn" type="button">Suivant</button></a>
-          <a><button id="btn" type="button">Rejouer</button></a>
+          <a><button id="btnSuivant" type="button">Suivant</button></a>
+          <a><button id="btnRejouer" type="button">Rejouer</button></a>
         </div>
       </div>
   </main>
+  <script src="/scripts/jeu.js"></script>
 </body>
 </html>
