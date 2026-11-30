@@ -13,9 +13,6 @@ function initialiser() {
     const inputNom = document.querySelector("#nomJoueur");
     const btnSuivant = document.querySelector("#btnSuivant");
     const listeTop5 = document.querySelector("#listeTop5");
-    //j'enrigistre le nom du joueur entrer
-    const nom = sessionStorage.getItem("nomJoueur");
-    inputNom.value = nom;
     //J'enregistre les scores
     const scores = JSON.parse(localStorage.getItem("listeTop5"));
     listeTop5.textContent = "";
@@ -30,8 +27,11 @@ function initialiser() {
     });
     
     btnSuivant.addEventListener("click",() => {
-              
-         });
+           const nomSaisi = inputNom.value.trim();
+           if(nomSaisi != ""){
+           sessionStorage.setItem("nomJoueur", nomSaisi);
+           }
+        });
 
 
 }
