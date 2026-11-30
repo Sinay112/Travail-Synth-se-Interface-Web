@@ -10,8 +10,10 @@ function initialiser() {
     const nombreEntre = Number(nombre.value);
     if (nombreEntre < nombreATrouve) {
         indice.textContent = "Indice: Plus grand";
-    }else{
+    }else if(nombreEntre > nombreATrouve){
         indice.textContent = "Indice: Plus petit";
+    }else{
+      indice.textContent = "Bravo! Vous avez trouvé le nombre.";
     }
   });
 
