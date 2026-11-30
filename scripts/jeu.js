@@ -1,16 +1,25 @@
 function initialiser() {
   const nombre = document.querySelector("#nombre");
   const btnValider = document.querySelector("#btnValider");
-  const nombreATrouve = Math.floor(Math.random() * (100 - 1 + 1) + 1);
+  const nombreATrouve = Math.floor(Math.random() * (3 - 1 + 1) + 1); //Garder à 3 secondes pour les tests seulement
   const indice = document.querySelector("#indice");
   const btnRejouer = document.querySelector("#btnRejouer");
   const nom = document.querySelector("#nom");
+  const temps = document.querySelector("#temps");
+  const essais = document.querySelector("#essais");
+  let compteur = 45;
+  let intervalId = null;
+  let compteurEssais = 0;
+
 
   const nomActuel = sessionStorage.getItem("nomJoueur");
   if(nomActuel != null){
     nom.textContent = nomActuel;
   }
+
   btnValider.addEventListener("click", () => {
+    compteurEssais++;
+    
     const nombreEntre = Number(nombre.value);
     if (nombreEntre < nombreATrouve) {
         indice.textContent = "Indice: Plus grand";
@@ -19,12 +28,27 @@ function initialiser() {
     }else{
       indice.textContent = "Bravo! Vous avez trouvé le nombre.";
     }
+
+    if(intervalId == null){
+            intervalId = setInterval(() => {
+                compteur--;
+                temps.textContent = "Temps restant: " + compteur + "s";
+                if(compteur == 0){
+                  clearInterval(intervalId);
+                }else if(nombreEntre == nombreATrouve){
+                  clearInterval(intervalId);
+                }
+            }, 1000);
+        }
+  essais.textContent ="Nombre d'essais: " + compteurEssais;
   });
 
   btnRejouer.addEventListener("click", () => {
-   indice.textContent = "";
-   nombre.textContent = "";
-   
+   indice.textContent = "Indice: ";
+   nombre.value = 0;
+   temps.textContent = "Temps restant: 45s";
+   clearInterval(intervalId);
+   essais.textContent = "Nombre d'essais: 0";
   });
 }
 
