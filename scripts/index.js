@@ -26,12 +26,19 @@ function initialiser() {
         listeTop5.appendChild(li);
     });
     
-    btnSuivant.addEventListener("click",() => {
-           const nomSaisi = inputNom.value.trim();
-           if(nomSaisi != ""){
-           sessionStorage.setItem("nomJoueur", nomSaisi);
-           }
-        });
-
-
+   // btnSuivant.addEventListener("click",() => {
+    //       const nomSaisi = inputNom.value.trim();
+    //       if(nomSaisi != ""){
+     //      sessionStorage.setItem("nomJoueur", nomSaisi);
+     //      }
+      //  });
+      formJoueur.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const nomSaisi = inputNom.value.trim();
+        if(nomSaisi != ""){
+            sessionStorage.setItem("nomJoueur", nomSaisi);
+            window.location.href = "regles.html";
+        }
+      });
+ 
 }
