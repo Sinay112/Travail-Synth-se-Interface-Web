@@ -41,6 +41,9 @@ function initialiser() {
             }, 1000);
         }
   essais.textContent ="Nombre d'essais: " + compteurEssais;
+  if(nombreEntre == nombreATrouve){
+    clearInterval(intervalId);
+  }
   });
 
   btnRejouer.addEventListener("click", () => {
