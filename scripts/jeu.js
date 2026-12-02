@@ -14,7 +14,7 @@ function initialiser() {
 
   const nomActuel = sessionStorage.getItem("nomJoueur");
   if(nomActuel && nom){
-    nom.textContent = nomActuel;
+    nom.textContent = "Nom du joueur : " + nomActuel;
   }
 
   btnValider.addEventListener("click", () => {

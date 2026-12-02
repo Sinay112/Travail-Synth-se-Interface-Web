@@ -14,7 +14,7 @@ function initialiser() {
     const btnSuivant = document.querySelector("#btnSuivant");
     const listeTop5 = document.querySelector("#listeTop5");
     //J'enregistre les scores
-    const scores = JSON.parse(localStorage.getItem("listeTop5"));
+    const scores = JSON.parse(localStorage.getItem("listeTop5")) || [];
     listeTop5.textContent = "";
     // d'abord je vais extraire les 5 premiers score de la liste
     const top5Scores = scores.slice(0,5);
@@ -42,3 +42,4 @@ function initialiser() {
       });
  
 }
+initialiser();
