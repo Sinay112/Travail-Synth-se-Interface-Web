@@ -39,10 +39,10 @@ function initialiser() {
       btnValider.disabled = true;
 
       const tempsPris = 45 - compteur;
+      sessionStorage.setItem("tempsPris", tempsPris);
 
       votreScore.textContent = "Votre score pour cette partie: " + tempsPris;
-      const meilleurTemps =
-        JSON.parse(localStorage.getItem("meilleurTemps")) ?? [];
+      const meilleurTemps = JSON.parse(localStorage.getItem("meilleurTemps")) ?? [];
 
       let scorePlusPetit = 5;
       for (let i = 0; i < meilleurTemps.length; i++) {
