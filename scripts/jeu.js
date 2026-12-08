@@ -41,6 +41,8 @@ function initialiser() {
       const tempsPris = 45 - compteur;
       sessionStorage.setItem("tempsPris", tempsPris);
 
+      sessionStorage.setItem("nbEssais", compteurEssais);
+
       votreScore.textContent = "Votre score pour cette partie: " + tempsPris;
       const meilleurTemps = JSON.parse(localStorage.getItem("meilleurTemps")) ?? [];
 
