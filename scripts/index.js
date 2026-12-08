@@ -13,28 +13,10 @@ function initialiser() {
     const inputNom = document.querySelector("#nomJoueur");
     const btnSuivant = document.querySelector("#btnSuivant");
     const listeScores = document.querySelector("#listeScores");
-   // l'enregistrment des 5 meilleux scores
+   
 
-      //je recupere les scores
-    //const scores = JSON.parse(localStorage.getItem("listeTop5")) || []
-      // je trie les sccors du plus grand au plus petit
-    //const copie = [...scores]; //je copie le tableau scores
-    //const scoresTries = [];
-    //while (copie.length > 0) { //tant qu'IL reste un element dans le tableau copie
-         //let indexMax = 0;   //au depart ici je suppose que le plus grand score se trouve à la première position
-         //for (let i = 1; i < copie.length; i++) {
-              //if (copie[i].score > copie[indexMax].score) {
-              //indexMax = i;
-              //}
-         //}
-    //scoresTries.push(copie[indexMax]); //le plus grand élément restant a été trouvé on l'ajoute donc au scoresTrier
-    //copie.splice(indexMax, 1); //je retire l'element a l'indexMax pour qu'il ne soit pas utiliser dans le prochaoinparcours du tableau 
-   // }
-      //je garde les 5 meilleux scores
-      //listeScores.textContent="";
-      //const top5 = scores.slice(0, 5);
       
-      const meilleurTemps = JSON.parse(localStorage.getItem("meilleurTemps")) ?? [];
+    const meilleurTemps = JSON.parse(localStorage.getItem("meilleurTemps")) ?? [];
 
     for (let i = 0; i < meilleurTemps.length; i++) {
       const li = document.createElement("li");
