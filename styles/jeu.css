@@ -95,10 +95,21 @@ p{
     grid-column: 1 / 3;
     text-align: center;
 }
+#listeScores {
+    list-style: none;
+    padding: 0;
+}
+#listeScores li {
+    margin-bottom: 15px;
+}
 
 #nombre{
     border-color: black;
     border-style: solid;
+}
+
+#votreScore{
+    color: rgb(77, 76, 76);
 }
 
 @media (max-width: 768px) {
