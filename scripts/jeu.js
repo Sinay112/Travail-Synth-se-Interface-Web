@@ -8,7 +8,7 @@ function initialiser() {
   const essais = document.querySelector("#essais");
   const listeScores = document.querySelector("#listeScores");
   const votreScore = document.querySelector("#votreScore");
-  let nombreATrouve = Math.floor(Math.random() * (3 - 1 + 1) + 1); //Garder à 3 secondes pour les tests seulement
+  let nombreATrouve = Math.floor(Math.random() * (100 - 1 + 1) + 1);
   let compteur = 45;
   let intervalId = null;
   let compteurEssais = 0;
@@ -78,6 +78,8 @@ function initialiser() {
         temps.textContent = "Temps restant: " + compteur + "s";
         if (compteur == 0) {
           clearInterval(intervalId);
+          indice.textContent = "Vous avez perdu, veuillez relancer la partie";
+          btnValider.disabled = true;
         } else if (nombreEntre == nombreATrouve) {
           clearInterval(intervalId);
         }
@@ -97,7 +99,7 @@ function initialiser() {
     intervalId = null;
     essais.textContent = "Nombre d'essais: 0";
     compteur = 45;
-    nombreATrouve = Math.floor(Math.random() * (3 - 1 + 1) + 1); //Garder à 3 secondes pour les tests seulement
+    nombreATrouve = Math.floor(Math.random() * (100 - 1 + 1) + 1); 
     btnValider.disabled = false;
   });
 }
